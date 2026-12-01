@@ -1,0 +1,10 @@
+# Netlify detects Next.js and uses its Next.js adapter automatically; this
+# file only pins the build. The app files are not part of the deploy: they
+# are on GitHub Releases (see README, "Update the app").
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

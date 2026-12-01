@@ -1,0 +1,41 @@
+.section {
+  position: relative;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-inline: var(--gutter);
+  will-change: transform;
+}
+
+.static {
+  overflow: hidden;
+}
+
+.swipeTrack {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1rem var(--gutter) 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.swipeTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.swipeTrack > * {
+  scroll-snap-align: center;
+}
