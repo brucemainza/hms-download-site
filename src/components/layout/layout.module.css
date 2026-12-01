@@ -131,6 +131,16 @@
   }
 }
 
+/* Phones: blending a fixed bar with the page forces a full repaint on every
+   scroll frame. A solid bar costs nothing. */
+@media (max-width: 899px), (pointer: coarse) {
+  .nav {
+    mix-blend-mode: normal;
+    background: rgb(2 26 39 / 0.92);
+    transform: translateZ(0);
+  }
+}
+
 @media (max-width: 720px) {
   .links {
     display: none;

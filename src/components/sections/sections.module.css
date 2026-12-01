@@ -18,8 +18,9 @@
   inset: auto -20% -40% 30%;
   height: 90%;
   z-index: -1;
+  /* The gradient is already soft; a blur filter here costs a huge layer. */
   background: radial-gradient(closest-side, rgb(33 158 188 / 0.35), transparent);
-  filter: blur(20px);
+  pointer-events: none;
 }
 
 .heroText {
@@ -29,6 +30,7 @@
 }
 
 .status {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -42,16 +44,33 @@
   height: 0.55rem;
   border-radius: 50%;
   background: #3ddc84;
-  box-shadow: 0 0 0 0 rgb(61 220 132 / 0.6);
-  animation: pulse 2s infinite;
+}
+
+/* The ring that pulses out of the dot: transform and opacity only, so it
+   runs on the GPU instead of repainting every frame. */
+.status::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-top: -0.275rem;
+  border-radius: 50%;
+  background: rgb(61 220 132 / 0.6);
+  animation: pulse 2s var(--ease-out) infinite;
+  will-change: transform, opacity;
 }
 
 @keyframes pulse {
-  70% {
-    box-shadow: 0 0 0 0.65rem rgb(61 220 132 / 0);
+  from {
+    transform: scale(1);
+    opacity: 1;
   }
-  100% {
-    box-shadow: 0 0 0 0 rgb(61 220 132 / 0);
+  70%,
+  to {
+    transform: scale(3.4);
+    opacity: 0;
   }
 }
 
@@ -202,6 +221,7 @@
 .marquee {
   display: flex;
   overflow: hidden;
+  contain: paint;
   padding-block: clamp(1.5rem, 4vw, 3rem);
   border-block: 1px solid var(--line);
   user-select: none;
@@ -214,6 +234,8 @@
   gap: clamp(1.5rem, 3vw, 3rem);
   padding-right: clamp(1.5rem, 3vw, 3rem);
   animation: marquee 38s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .marquee:hover .marqueeTrack {
@@ -240,8 +262,11 @@
 }
 
 @keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
   to {
-    transform: translateX(-100%);
+    transform: translate3d(-100%, 0, 0);
   }
 }
 

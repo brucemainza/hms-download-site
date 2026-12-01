@@ -35,7 +35,6 @@ export const marquee = [
   "Mobile money",
   "Live map",
   "Lusaka",
-  "120 Hz smooth",
   "List your place",
 ];
 

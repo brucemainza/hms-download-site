@@ -33,7 +33,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: auto; /* Lenis handles smooth scrolling. */
+  /* Native smooth anchors on touch screens; Lenis takes over on desktop. */
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -97,6 +99,10 @@ a {
 }
 
 /* Lenis */
+html.lenis {
+  scroll-behavior: auto;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -107,6 +113,10 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
