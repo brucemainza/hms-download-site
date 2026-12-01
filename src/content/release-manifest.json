@@ -3,13 +3,18 @@
   "packageName": "com.example.hms",
   "version": "1.0.0",
   "minAndroid": "Android 7.0 or newer",
+  "source": {
+    "type": "github",
+    "repo": "brucemainza/hms-download-site",
+    "tag": "v1.0.0"
+  },
   "files": [
     {
       "id": "arm64",
       "label": "Android (most phones)",
       "description": "For 64-bit Android phones: almost every phone from the last six years.",
       "fileName": "hms-1.0.0-arm64.apk",
-      "path": "/downloads/hms-1.0.0-arm64.apk",
+      "path": "https://github.com/brucemainza/hms-download-site/releases/download/v1.0.0/hms-1.0.0-arm64.apk",
       "sizeBytes": 22063065,
       "sha256": "4c0a2cde8a0e1d6c780411593f0c22626ed7dd62f67a1fda920e03f1f64da96b",
       "builtAt": "2026-11-30T13:57:22.615Z"
@@ -19,7 +24,7 @@
       "label": "Android (any phone)",
       "description": "Works on every Android phone, including older 32-bit ones. Larger download.",
       "fileName": "hms-1.0.0-universal.apk",
-      "path": "/downloads/hms-1.0.0-universal.apk",
+      "path": "https://github.com/brucemainza/hms-download-site/releases/download/v1.0.0/hms-1.0.0-universal.apk",
       "sizeBytes": 83897411,
       "sha256": "72600ea4d905703e2cef099cdfe2cd1db00c5f0958ab9d6b96405af9a759bb31",
       "builtAt": "2026-11-30T13:56:59.043Z"
