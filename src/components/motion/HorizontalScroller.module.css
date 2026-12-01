@@ -27,7 +27,10 @@
   gap: 1.25rem;
   padding: 1rem var(--gutter) 2rem;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  contain: layout paint;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
 }
@@ -38,4 +41,7 @@
 
 .swipeTrack > * {
   scroll-snap-align: center;
+  /* Own compositor layer so swiping never repaints the card. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
